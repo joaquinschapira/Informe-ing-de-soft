@@ -1,0 +1,159 @@
+% Ver el archivo config.tex ya que contiene templates de código útil y diferentes operadores matemáticos.
+\input{config.tex}
+% Especificación del encabezado y pie de página.
+\fancyhf{}
+\lhead{\small TP Final [1C2026]}
+\chead{}
+\rhead{\small [TA046] Ingenieria de Software 1}
+\rfoot{}
+\cfoot{Página {\thepage} de \pageref{LastPage}}
+\lfoot{}
+%-----------------------------------%
+%									%
+%		Comienzo del documento		%
+%									%
+%-----------------------------------%
+\begin{document}
+%-----------------------------------%
+%									%
+%			Caratula				%
+%									%
+%-----------------------------------%
+\pagestyle{fancy}
+\begin{titlepage}
+	\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} % Defines a new command for horizontal lines, change thickness here
+	\center % Centre everything on the page
+	
+	\thispagestyle{empty}
+	\begin{center}
+		\includegraphics[scale=0.9]{includes/banner_fiuba.pdf}\\
+	\end{center}
+	
+ 	\vspace*{\stretch{1}}
+	
+	\textsc{\Large \textsc{[75.12 / 95.04] Ingenieria De Software 1 }}\\[0.3cm]
+	\textsc{\Large \textsc{Trabajo Práctico Final}}\\[0.3cm]
+	\textsc{\large 1\textsuperscript{er} Cuatrimestre 2026}\\[0.25cm]
+	
+	\HRule\\[0.2cm]
+	{\large\bfseries Pagina de reserva de turnos \\ desarrollo pagina }\\[0.2cm]
+	\HRule\\[0.2cm]
+	
+	\begin{tabbing}
+		\hspace{2cm}\=\+
+		\underline{AUTOR}\hspace{-1cm}\=\+\hspace{1cm}\=\hspace{6cm}\=\\[0.2cm]
+		
+		Jose, Javier.	\>\>- \#111111\\
+		\>\footnotesize{$<$cmarchesini@fi.uba.ar$>$}\\
+
+		
+		\<\underline{CÁTEDRA}\\[0.2cm]
+		Mg. Ing. Luis Lopez \\
+		
+		\<\underline{FECHA DE ENTREGA}\>\>\> 29 de abril del 2026
+		\\[0.2cm]
+		\<\underline{CALIFICACIÓN}\>\>\> 
+		\\[0.2cm]
+		
+	\end{tabbing}
+	
+	
+ 	\vspace*{\stretch{1}}
+	
+	
+\end{titlepage}
+
+%-----------------------------------%
+%									%
+%	    Inicio documento			%
+%									%
+%-----------------------------------%
+\clearpage
+
+\section{Introducción}
+
+El presente informe documenta el trabajo realizado durante el Sprint 1 del proyecto de sistema de reserva de turnos. El objetivo principal de este sprint fue implementar la base funcional del sistema, priorizando la autenticación, el registro diferenciado entre clientes y profesionales, el cierre de sesión y las primeras funcionalidades asociadas al perfil profesional y la búsqueda de profesionales.
+
+\noindent\textbf{Repositorio:} \url{https://gitlab.com/ayudantes-ingsoft/sistema-turnos-grupo-04}
+
+\section{Roles}
+
+\begin{itemize}
+    \item \textbf{Product Owner:} Joaquin Schapira.
+    \item \textbf{Scrum Master / seguimiento:} Victor Oliva.
+    \item \textbf{Developers:} Carlota Marchesini, Rafaela Arias, Ignacio Adelardi, Federico Zanor.
+    \item \textbf{Tester / QA:} durante este sprint se priorizó el desarrollo por la duración reducida del sprint.
+\end{itemize}
+
+\section{Product Owner}
+
+\subsection{Backlog del Sprint}
+
+Para la estimación de historias se utilizó Planning Poker con la escala de Fibonacci: 0, 1, 2, 3, 5, 8, 13, 20, 40 y 100.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{0.64\textwidth}|c|p{0.17\textwidth}|}
+\hline
+\textbf{Historia de usuario} & \textbf{Puntos} & \textbf{Estado} \\ \hline
+Como usuario, quiero iniciar sesión con mi correo y contraseña, para acceder a mi cuenta de forma segura. & 13 & Finalizada \\ \hline
+Como nuevo usuario, quiero elegir si voy a ofrecer un servicio como profesional o hacer uso de un servicio como cliente, para que la plataforma me muestre solo lo relevante para mí. & 40 & Finalizada \\ \hline
+Como cliente, quiero crear una cuenta con mis datos básicos, para poder usar la plataforma. & 40 & Finalizada \\ \hline
+Como profesional, quiero crear una cuenta con mis datos básicos, para poder usar la plataforma. & 40 & Finalizada \\ \hline
+Como usuario, quiero cerrar sesión, para proteger mi cuenta cuando uso un dispositivo compartido. & 8 & Finalizada \\ \hline
+Como profesional, quiero editar la información de mi perfil, para mantener actualizados mi rubro, descripción y datos de contacto. & 20 & En proceso \\ \hline
+Como cliente, quiero poder buscar profesionales, para encontrar el que se acomode mejor a mis horarios y necesidades. & 13 & En proceso \\ \hline
+Como profesional, quiero publicar los días y horarios en los que estoy disponible, para que los clientes solo puedan reservar en los momentos que yo defina. & 100 & Por hacer \\ \hline
+\end{tabular}
+\caption{Backlog del Sprint 1.}
+\end{table}
+
+\clearpage
+
+\section{Developers}
+
+\subsection{Funcionalidades implementadas}
+
+\begin{itemize}
+    \item Registro de usuarios con separación entre cliente y profesional.
+    \item Modelado de roles de usuario: cliente y profesional.
+    \item Creación de perfiles de cliente y profesional en backend.
+    \item Inicio de sesión con email y contraseña.
+    \item Generación de access token y refresh token.
+    \item Cierre de sesión desde el frontend mediante limpieza del estado de autenticación.
+    \item Pantallas de login y registro en frontend.
+    \item Integración del frontend con endpoints de autenticación del backend.
+    \item Primer avance de edición de perfil profesional.
+    \item Primer avance de búsqueda de profesionales por nombre/rubro.
+    \item Configuración de seguridad para endpoints públicos y protegidos.
+    \item Ajustes de DTOs para separar los datos de registro de cliente y profesional.
+\end{itemize}
+
+\subsection{Commits relevantes}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{0.18\textwidth}|p{0.72\textwidth}|}
+\hline
+\textbf{Commit} & \textbf{Descripción} \\ \hline
+\texttt{24761e9} & Extiende \texttt{UserRole} para soportar usuarios \texttt{CLIENT} y \texttt{PROFESSIONAL}. \\ \hline
+\texttt{c4d4fdd} & Implementa perfiles de cliente y profesional en backend. \\ \hline
+\texttt{47a856c} & Implementa registro de usuario. \\ \hline
+\texttt{e2c9758} & Agrega frontend de login. \\ \hline
+\texttt{2816a80} & Refactoriza autenticación, actualiza tests de usuario y elimina tests del template. \\ \hline
+\texttt{fb180c5} & Mueve \texttt{refresh\_token} al módulo de autenticación. \\ \hline
+\texttt{a8fb995} & Implementa edición de perfil profesional y corrige errores menores. \\ \hline
+\texttt{11eb14e} & Separa DTOs de registro entre cliente y profesional en frontend. \\ \hline
+\texttt{25efb8b} & Agrega funcionalidad de profesionales. \\ \hline
+\texttt{db69dac} & Corrige errores vinculados a tests/build. \\ \hline
+\end{tabular}
+\caption{Commits relevantes del Sprint 1.}
+\end{table}
+
+
+
+\end{document}
